@@ -108,11 +108,12 @@ function renderResult(sc, save){   // ← 原本的 showResult 只改這個名�
 
   app.innerHTML = `
     <p class="title">你的結果是</p>
-    <div class="big" ${tops.length>1?'style="font-size:6rem"':''}>${topLabel}</div>
+    <div class="big ${tops.length>1?'multi':''}">${topLabel}</div>
+    <p class="name">${topName}</p>
     <p class="desc">${tops.length===1 ? (CONFIG.results[tops[0]]||"") : "你有多個並列最高的類型。"}</p>
     ${Object.keys(sc).filter(k=>KEYS.includes(k)).map(k => `
       <div class="row ${tops.includes(k)?'top':''}">
-        <b>${k}</b><div class="track"><div class="fill" data-w="${pct[k]}"></div></div><span>${pct[k]}%</span>
+        <b>${TYPES[k].code}
       </div>`).join("")}
     <div class="actions">
       <button class="primary" id="again">再玩一次</button>
