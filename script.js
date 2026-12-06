@@ -85,7 +85,13 @@ function answer(i){
   idx < CONFIG.questions.length ? render() : showResult(scores, true);
 }
 
+// 加入LOADING動畫
 function showResult(sc, save){
+  app.innerHTML = `<div class="loading"><div class="dots">…</div><div class="text">LOADING</div></div>`;
+  setTimeout(() => renderResult(sc, save), 2300);
+}
+
+function renderResult(sc, save){   // ← 原本的 showResult 只改這個名字，內容不動
   const sum = Object.values(sc).reduce((a,b)=>a+b,0) || 1;
   const pct = Object.fromEntries(Object.entries(sc).map(([k,v]) => [k, Math.round(v/sum*1000)/10]));
   const max = Math.max(...Object.values(sc));
