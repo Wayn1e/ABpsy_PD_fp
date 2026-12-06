@@ -91,13 +91,14 @@ function answer(i){
   idx < CONFIG.questions.length ? render() : showResult(scores, true);
 }
 
-// 加入LOADING動畫
-function showResult(sc, save){
+const LOADING_MS = 2300;
+function showLoading(next){
   app.innerHTML = `<div class="loading"><div class="dots">…</div><div class="text">LOADING</div></div>`;
-  setTimeout(() => renderResult(sc, save), 2300);
+  setTimeout(next, LOADING_MS);
 }
+function showResult(sc, save){ showLoading(() => renderResult(sc, save)); }
 
-function renderResult(sc, save){   // ← 原本的 showResult 只改這個名字，內容不動
+function renderResult(sc, save){
   const sum = Object.values(sc).reduce((a,b)=>a+b,0) || 1;
   const pct = Object.fromEntries(Object.entries(sc).map(([k,v]) => [k, Math.round(v/sum*1000)/10]));
   const max = Math.max(...Object.values(sc));
@@ -113,7 +114,7 @@ function renderResult(sc, save){   // ← 原本的 showResult 只改這個名�
     <p class="desc">${tops.length===1 ? (CONFIG.results[tops[0]]||"") : "你有多個並列最高的類型。"}</p>
     ${Object.keys(sc).filter(k=>KEYS.includes(k)).map(k => `
       <div class="row ${tops.includes(k)?'top':''}">
-        <b>${TYPES[k].code}
+        <b>${TYPES[k].code}</b><div class="track"><div class="fill" data-w="${pct[k]}"></div></div><span>${pct[k]}%</span>
       </div>`).join("")}
     <div class="actions">
       <button class="primary" id="again">再玩一次</button>
@@ -125,4 +126,4 @@ function renderResult(sc, save){   // ← 原本的 showResult 只改這個名�
   document.getElementById("back").onclick = home;
 }
 
-home();
+showLoading(home);   // 開啟網頁時也先跑 Loading（不想要就改回 home();）
