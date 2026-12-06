@@ -1,6 +1,6 @@
 :root{
   --bg:#fafafa; --ink:#3c2c23; --muted:#ff8a80; --card:#ffffff; --line:#ffd2cd;
-  --accent:#cc4137; --accent-ink:#fafafa; --bar:#ff5347; --bar-bg:#ffe3e0;
+  --accent:#ff5347; --accent-ink:#fafafa; --bar:#ff5347; --bar-bg:#ffe3e0;
 }
 /*
 @media (prefers-color-scheme: dark){
