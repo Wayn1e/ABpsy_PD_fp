@@ -1,6 +1,6 @@
 :root{
   --bg:#fafafa; --ink:#3c2c23; --muted:#ff8a80; --card:#ffffff; --line:#ffd2cd;
-  --accent:#ff5347; --accent-ink:#fafafa; --bar:#ff5347; --bar-bg:#ffe3e0;
+  --accent:#cc4137; --accent-ink:#fafafa; --bar:#ff5347; --bar-bg:#ffe3e0;
 }
 /*
 @media (prefers-color-scheme: dark){
@@ -31,10 +31,11 @@ button{font:inherit;cursor:pointer}
 .opt:active{transform:scale(.98)}
 .opt b{flex:none;width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);
   display:grid;place-items:center;font-size:1.1rem}
-.big{font-size:9rem;line-height:1;font-weight:900;color:var(--accent);text-align:center;margin:8px 0}
-.title{text-align:center;color:var(--muted);margin:0}
+.big{font-size:clamp(4rem,22vw,7rem);line-height:1;font-weight:900;color:var(--accent);text-align:center;margin:8px 0;letter-spacing:.04em}
+.big.multi{font-size:clamp(2.4rem,12vw,4rem)}
+.name{text-align:center;font-size:1.5rem;font-weight:700;margin:4px 0 0}.title{text-align:center;color:var(--muted);margin:0}
 .desc{text-align:center;margin:8px 0 28px;font-size:1.1rem}
-.row{display:grid;grid-template-columns:28px 1fr 52px;gap:10px;align-items:center;margin:10px 0}
+.row{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;margin:10px 0}
 .row .track{height:16px;background:var(--bar-bg);border-radius:99px;overflow:hidden}
 .row .fill{height:100%;background:var(--bar);width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
 .row.top .fill{background:var(--accent)}
