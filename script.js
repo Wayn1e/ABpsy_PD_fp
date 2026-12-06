@@ -35,6 +35,12 @@ const CONFIG = {
 /* ========== 邏輯 ========== */
 const app = document.getElementById("app");
 const STORE_KEY = "quiz-last-result";
+const TYPES = {
+  A: { code: "APD", name: "反社會人格" },
+  B: { code: "BPD", name: "邊緣型人格" },
+  C: { code: "HPD", name: "表演型人格" },
+  D: { code: "NPD", name: "自戀型人格" }
+};
 const KEYS = ["A","B","C","D"];
 function parseScore(str){
   const r = {A:0,B:0,C:0,D:0};
@@ -96,7 +102,8 @@ function renderResult(sc, save){   // ← 原本的 showResult 只改這個名�
   const pct = Object.fromEntries(Object.entries(sc).map(([k,v]) => [k, Math.round(v/sum*1000)/10]));
   const max = Math.max(...Object.values(sc));
   const tops = Object.keys(sc).filter(k => sc[k] === max);   // 同分時會有多個
-  const topLabel = tops.join(" / ");
+  const topLabel = tops.map(k => TYPES[k].code).join(" / ");
+  const topName  = tops.map(k => TYPES[k].name).join(" / ");
   if(save) safeSave({scores: sc, top: topLabel, time: Date.now()});
 
   app.innerHTML = `
