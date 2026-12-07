@@ -4,8 +4,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#15123a; --ink:#f0922c; --muted:#b87a45; --card:#1e1b52; --line:#3a357c;
-    --accent:#e8761a; --accent-ink:#15123a; --bar:#e8761a; --bar-bg:#2c2869;
+    --bg:#14112b; --ink:#f1eeff; --muted:#a29dc4; --card:#1f1a3d; --line:#3a3366;
+    --accent:#8c78ff; --accent-ink:#14112b; --bar:#8c78ff; --bar-bg:#2e2757;
   }
 }
 *{box-sizing:border-box}
