@@ -4,8 +4,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#4e1d4c; --ink:#fff4e3; --muted:#e3bddb; --card:#5d2a5b; --line:#8a5587;
-    --accent:#f99d1b; --accent-ink:#3a1239; --bar:#f99d1b; --bar-bg:#73406f; }
+    --bg:#1f1b4d; --ink:#ffa53a; --muted:#d39a63; --card:#2a2666; --line:#4a4594;
+    --accent:#ff8a1f; --accent-ink:#1f1b4d; --bar:#ff8a1f; --bar-bg:#3b3680;}
 }
 *{box-sizing:border-box}
 html,body{height:100%}
