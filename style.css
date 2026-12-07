@@ -2,12 +2,6 @@
   --bg:#fafafa; --ink:#3c2c23; --muted:#ff8a80; --card:#ffffff; --line:#ffd2cd;
   --accent:#ff5347; --accent-ink:#fafafa; --bar:#ff5347; --bar-bg:#ffe3e0;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#4e1d4c; --ink:#fff4e3; --muted:#e3bddb; --card:#5d2a5b; --line:#8a5587;
-    --accent:#f99d1b; --accent-ink:#3a1239; --bar:#f99d1b; --bar-bg:#73406f;
-  }
-}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -52,3 +46,11 @@ button{font:inherit;cursor:pointer}
 
 .opt.selected{border-color:var(--accent);background:var(--bar-bg)}
 .primary:disabled{opacity:.35;cursor:not-allowed}
+
+/* ===== 深色模式（一定要放在檔案最後面，才不會被上面的淺色 :root 蓋掉）===== */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#4e1d4c; --ink:#fff4e3; --muted:#e3bddb; --card:#5d2a5b; --line:#8a5587;
+    --accent:#f99d1b; --accent-ink:#3a1239; --bar:#f99d1b; --bar-bg:#73406f;
+  }
+}
