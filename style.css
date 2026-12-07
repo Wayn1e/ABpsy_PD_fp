@@ -51,3 +51,6 @@ button{font:inherit;cursor:pointer}
 .loading .dots{font-size:4rem;line-height:1;font-weight:900}
 .loading .text{font-size:1.1rem;font-weight:700;letter-spacing:.3em}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+.opt.selected{border-color:var(--accent);background:var(--bar-bg)}
+.primary:disabled{opacity:.35;cursor:not-allowed}
